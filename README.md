@@ -11,7 +11,7 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
 ## Usage
 
     Usage: taggy_demux [OPTION...] input-file
-    taggy_demux -- a demultiplexer for ArgenTag reads
+    taggy_demux 3.3.5-cutA -- a demultiplexer for ArgenTag reads
     
       -2, --mate-file=FILE       Read mate reads from FILE.
       -c, --umi-pre=INT          Use INT as UMI pre context. [2]
@@ -23,9 +23,10 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
                                  intepreted as a relative maximum edit dist. If
                                  float and > 1, rounded down. [3]
       -f, --in-fmt=STRING        Format for input read file. Valid values are
-                                 "fastq", "sam". [fastq]
+                                 "fastq", "sam", "paired". [fastq]
       -F, --out-fmt=STRING       Format for output read file. Valid values are
-                                 "flames", "fastq", "scnano", "sam". [flames]
+                                 "flames", "fastq", "scnano", "sam",
+                                 "ont","paired", "blaze" [flames]
       -h, --keep-header          Preserve SAM header in output. Only meaningful if
                                  --in-fmt=sam and --out-fmt=sam. [FALSE]
       -k, --keep-failed          Keep failed reads and set nb tag to -1. Only
@@ -58,6 +59,7 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
                                  --presets=ont+v1 or -x hifi+v2+nuclei).
       -?, --help                 Give this help list
           --usage                Give a short usage message
+      -v, --version              Print program version and exit.
     
     Mandatory or optional arguments to long options are also mandatory or optional
     for any corresponding short options.
@@ -77,7 +79,7 @@ Sequencing platform:
     -x ont / --presets=ont: equivalent to --in-fmt=fastq --out-fmt=flames --max-edit-d=0.15 --orient sense --trim-poly lenient --trim-TSO --split-chims
     -x illu / --presets=illu: equivalent to --in-fmt=paired --out-fmt=paired --max-edit-d=0.05 --orient sense --trim-poly strict --trim-TSO
 
-Multiple presets can be combined via the `+` character (e.g. `--presets=ont+v2`), and individual settings can be overriden by flags appearing *after* the preset (e.g. `--presets=v1+hifi --out-fmt=fastq` will use general settings for PacBio Hi-Fi reads obtained with v1 beads, except the output will be in fastq format rather than sam (which is the default for this preset).
+Multiple presets can be combined via the `+` character (e.g. `--presets=ont+v2`), and individual settings can be overriden by flags appearing *after* the preset (e.g. `--presets=v1+hifi --out-fmt=fastq` will use general settings for PacBio Hi-Fi reads obtained with v1 beads, except the output will be in fastq format rather than sam (whwould otherwise be used, since it is the default for this preset).
 
 ## Output formats
 
@@ -109,6 +111,9 @@ This is the binary version of the above [PacBio-style sam format](#pacbio-style-
 
 -->
 
+### ONT-style sam format (`--out-fmt=ont`)
+Similar to the PacBio-style sam format, but with other tags which are designed for better compatibility with the Oxford Nanopore Technologies pipeline, including the quality values of the UMI sequence under the UY tag.
+
 ### FLAMES-style fastq format (`--out-fmt=flames`, default)
 This is like the standard fastq format, except that read headers follow the following structure:
 
@@ -117,6 +122,22 @@ This is like the standard fastq format, except that read headers follow the foll
 * `XXXX`, `YYYY` and `ZZZZ` are the 3 barcodes which identify a specific cell.
 * `UUUUUUUUUUUU` is the 12-nt UMI.
 * `READID` is the original read ID.
+
+An example could be
+ 
+    @0076-0048-0089_ATACCGGCTACA#VH00444:319:AAFV5MHM5:1:1101:18421:23605
+
+which would correspond to sequencing read VH00444:319:AAFV5MHM5:1:1101:18421:23605, which has been tagged with the barcode triplet (0076, 0048, 0089) and the UMI "ATACCGGCTACA".
+
+### BLAZE-style fastq format (`--out-fmt=blaze`)
+This is like the standard fastq format, except that read headers follow the following structure, which is used by [BLAZE as of v2.5](https://github.com/shimlab/BLAZE#changes):
+
+    @XXXX-YYYY-ZZZZ_UUUUUUUUUUUU#READID_[+/-] CB:Z:XXXX-YYYY-ZZZZ UB:Z:UUUUUUUUUUUU
+
+* `XXXX`, `YYYY` and `ZZZZ` are the 3 barcodes which identify a specific cell.
+* `UUUUUUUUUUUU` is the 12-nt UMI.
+* `READID` is the original read ID.
+* `[+/-]` is `+` for a forward strand or `-` for a reverse strand.
 
 An example could be
  
