@@ -132,7 +132,7 @@ which would correspond to sequencing read VH00444:319:AAFV5MHM5:1:1101:18421:236
 ### BLAZE-style fastq format (`--out-fmt=blaze`)
 This is like the standard fastq format, except that read headers follow the following structure, which is used by [BLAZE as of v2.5](https://github.com/shimlab/BLAZE#changes):
 
-    @XXXX-YYYY-ZZZZ_UUUUUUUUUUUU#READID_[+/-] CB:Z:XXXX-YYYY-ZZZZ UB:Z:UUUUUUUUUUUU
+    @XXXX-YYYY-ZZZZ_UUUUUUUUUUUU_READID_[+/-] CB:Z:XXXX-YYYY-ZZZZ UB:Z:UUUUUUUUUUUU
 
 * `XXXX`, `YYYY` and `ZZZZ` are the 3 barcodes which identify a specific cell.
 * `UUUUUUUUUUUU` is the 12-nt UMI.
@@ -141,9 +141,9 @@ This is like the standard fastq format, except that read headers follow the foll
 
 An example could be
  
-    @0076-0048-0089_ATACCGGCTACA#VH00444:319:AAFV5MHM5:1:1101:18421:23605
+    @0076-0048-0089_ATACCGGCTACA_VH00444:319:AAFV5MHM5:1:1101:18421:23605_+ CB:Z:0076-0048-0089 UB:Z:ATACCGGCTACA
 
-which would correspond to sequencing read VH00444:319:AAFV5MHM5:1:1101:18421:23605, which has been tagged with the barcode triplet (0076, 0048, 0089) and the UMI "ATACCGGCTACA".
+which would correspond to a forward match for sequencing read VH00444:319:AAFV5MHM5:1:1101:18421:23605, which has been tagged with the barcode triplet (0076, 0048, 0089) and the UMI "ATACCGGCTACA".
 
 ### Fastq format with mapped barcode (`--out-fmt=fastq`)
 This uses a standard fastq format, except that read headers follow the following structure:
