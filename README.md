@@ -26,7 +26,7 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
                                  "fastq", "sam", "paired". [fastq]
       -F, --out-fmt=STRING       Format for output read file. Valid values are
                                  "flames", "fastq", "scnano", "sam",
-                                 "ont","paired", "blaze" [flames]
+                                 "ont", "paired", "blaze" [flames]
       -h, --keep-header          Preserve SAM header in output. Only meaningful if
                                  --in-fmt=sam and --out-fmt=sam. [FALSE]
       -k, --keep-failed          Keep failed reads and set nb tag to -1. Only
