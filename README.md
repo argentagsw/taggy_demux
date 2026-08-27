@@ -11,7 +11,7 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
 ## Usage
 
     Usage: taggy_demux [OPTION...] input-file
-    taggy_demux 3.3.5-cutA -- a demultiplexer for ArgenTag reads
+    taggy_demux 4.0.0 -- a demultiplexer for ArgenTag reads
     
       -2, --mate-file=FILE       Read mate reads from FILE.
       -c, --umi-pre=INT          Use INT as UMI pre context. [2]
@@ -25,8 +25,8 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
       -f, --in-fmt=STRING        Format for input read file. Valid values are
                                  "fastq", "sam", "paired". [fastq]
       -F, --out-fmt=STRING       Format for output read file. Valid values are
-                                 "flames", "fastq", "scnano", "sam",
-                                 "ont", "paired", "blaze" [flames]
+                                 "flames", "fastq", "scnano", "sam", "ont",
+                                 "paired", "blaze" [flames]
       -h, --keep-header          Preserve SAM header in output. Only meaningful if
                                  --in-fmt=sam and --out-fmt=sam. [FALSE]
       -k, --keep-failed          Keep failed reads and set nb tag to -1. Only
